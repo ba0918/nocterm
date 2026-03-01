@@ -272,6 +272,11 @@ class TextLayoutEngine {
       return true;
     }
 
+    // CJK Symbols and Punctuation (。、々〇〒〆等)
+    if (rune >= 0x3000 && rune <= 0x303F) {
+      return true;
+    }
+
     // Hiragana, Katakana
     if ((rune >= 0x3040 && rune <= 0x309F) ||
         (rune >= 0x30A0 && rune <= 0x30FF)) {
